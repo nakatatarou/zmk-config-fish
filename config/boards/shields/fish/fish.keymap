@@ -54,6 +54,14 @@
     };
 
     macros {
+        // 「ん」(xn)。ローマ字入力で使う
+        type_xn: type_xn {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp X &kp N>;
+        };
     };
 
     conditional_layers {
@@ -83,6 +91,15 @@
             key-positions = <15 16>;
             layers = <0 1 2 3 4 5 6>;
             bindings = <&kp LANG1>;
+        };
+
+        // NとSの同時押しで「ん」。文字を打つレイヤー(0と3)だけで働く
+        // 単語の途中でも打てるように、直前のキーとの間は見ない。間が0.05秒より短いときだけ同時押し
+        combo_nn {
+            key-positions = <16 17>;
+            layers = <0 3>;
+            timeout-ms = <50>;
+            bindings = <&type_xn>;
         };
 
         combo_reset_L {
